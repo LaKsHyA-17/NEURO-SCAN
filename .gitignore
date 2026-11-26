@@ -1,0 +1,33 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.env/
+.venv/
+
+# Dataset files (keep data locally)
+data/*
+!data/README.md
+
+# Trained model files
+models/*.h5
+models/*.keras
+models/*.pt
+models/*.pth
+
+# Notebook temporary files
+.ipynb_checkpoints/
+
+# IDE files
+.vscode/
+
+# OS files
+Thumbs.db
+.DS_Store
+models/*.h5
+models/*.keras
+models/*.pt
+models/*.pth
