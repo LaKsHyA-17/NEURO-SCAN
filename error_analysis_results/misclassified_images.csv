@@ -1,0 +1,221 @@
+index,filename,image_path,actual_label,predicted_label,actual_id,predicted_id
+0,Te-gl_1.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_1.jpg,Glioma,No Tumor,0,2
+4,Te-gl_102.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_102.jpg,Glioma,No Tumor,0,2
+5,Te-gl_103.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_103.jpg,Glioma,No Tumor,0,2
+6,Te-gl_104.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_104.jpg,Glioma,Meningioma,0,1
+8,Te-gl_106.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_106.jpg,Glioma,No Tumor,0,2
+11,Te-gl_109.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_109.jpg,Glioma,No Tumor,0,2
+16,Te-gl_113.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_113.jpg,Glioma,Pituitary,0,3
+18,Te-gl_115.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_115.jpg,Glioma,No Tumor,0,2
+22,Te-gl_119.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_119.jpg,Glioma,Meningioma,0,1
+25,Te-gl_121.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_121.jpg,Glioma,Meningioma,0,1
+30,Te-gl_126.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_126.jpg,Glioma,No Tumor,0,2
+33,Te-gl_129.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_129.jpg,Glioma,No Tumor,0,2
+38,Te-gl_133.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_133.jpg,Glioma,No Tumor,0,2
+46,Te-gl_140.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_140.jpg,Glioma,Meningioma,0,1
+49,Te-gl_143.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_143.jpg,Glioma,No Tumor,0,2
+50,Te-gl_144.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_144.jpg,Glioma,No Tumor,0,2
+55,Te-gl_149.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_149.jpg,Glioma,Meningioma,0,1
+56,Te-gl_15.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_15.jpg,Glioma,Meningioma,0,1
+58,Te-gl_151.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_151.jpg,Glioma,No Tumor,0,2
+60,Te-gl_153.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_153.jpg,Glioma,Meningioma,0,1
+61,Te-gl_154.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_154.jpg,Glioma,Meningioma,0,1
+65,Te-gl_158.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_158.jpg,Glioma,Meningioma,0,1
+66,Te-gl_159.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_159.jpg,Glioma,No Tumor,0,2
+67,Te-gl_16.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_16.jpg,Glioma,Meningioma,0,1
+68,Te-gl_160.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_160.jpg,Glioma,Meningioma,0,1
+69,Te-gl_161.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_161.jpg,Glioma,Pituitary,0,3
+73,Te-gl_165.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_165.jpg,Glioma,Meningioma,0,1
+74,Te-gl_166.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_166.jpg,Glioma,No Tumor,0,2
+75,Te-gl_167.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_167.jpg,Glioma,No Tumor,0,2
+79,Te-gl_170.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_170.jpg,Glioma,No Tumor,0,2
+80,Te-gl_171.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_171.jpg,Glioma,No Tumor,0,2
+81,Te-gl_172.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_172.jpg,Glioma,Meningioma,0,1
+87,Te-gl_178.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_178.jpg,Glioma,No Tumor,0,2
+97,Te-gl_187.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_187.jpg,Glioma,No Tumor,0,2
+99,Te-gl_189.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_189.jpg,Glioma,Meningioma,0,1
+104,Te-gl_193.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_193.jpg,Glioma,Meningioma,0,1
+107,Te-gl_196.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_196.jpg,Glioma,No Tumor,0,2
+117,Te-gl_204.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_204.jpg,Glioma,No Tumor,0,2
+121,Te-gl_208.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_208.jpg,Glioma,Meningioma,0,1
+125,Te-gl_211.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_211.jpg,Glioma,Meningioma,0,1
+126,Te-gl_212.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_212.jpg,Glioma,Pituitary,0,3
+129,Te-gl_215.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_215.jpg,Glioma,Pituitary,0,3
+132,Te-gl_218.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_218.jpg,Glioma,No Tumor,0,2
+134,Te-gl_22.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_22.jpg,Glioma,Pituitary,0,3
+143,Te-gl_228.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_228.jpg,Glioma,No Tumor,0,2
+144,Te-gl_229.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_229.jpg,Glioma,No Tumor,0,2
+154,Te-gl_238.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_238.jpg,Glioma,Meningioma,0,1
+164,Te-gl_247.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_247.jpg,Glioma,Meningioma,0,1
+167,Te-gl_25.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_25.jpg,Glioma,Pituitary,0,3
+177,Te-gl_259.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_259.jpg,Glioma,No Tumor,0,2
+182,Te-gl_263.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_263.jpg,Glioma,Meningioma,0,1
+183,Te-gl_264.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_264.jpg,Glioma,No Tumor,0,2
+189,Te-gl_27.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_27.jpg,Glioma,No Tumor,0,2
+190,Te-gl_270.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_270.jpg,Glioma,Meningioma,0,1
+192,Te-gl_272.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_272.jpg,Glioma,Pituitary,0,3
+195,Te-gl_275.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_275.jpg,Glioma,No Tumor,0,2
+196,Te-gl_276.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_276.jpg,Glioma,No Tumor,0,2
+197,Te-gl_277.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_277.jpg,Glioma,No Tumor,0,2
+198,Te-gl_278.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_278.jpg,Glioma,No Tumor,0,2
+199,Te-gl_279.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_279.jpg,Glioma,Pituitary,0,3
+200,Te-gl_28.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_28.jpg,Glioma,Meningioma,0,1
+206,Te-gl_285.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_285.jpg,Glioma,Meningioma,0,1
+211,Te-gl_29.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_29.jpg,Glioma,Meningioma,0,1
+212,Te-gl_290.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_290.jpg,Glioma,Meningioma,0,1
+217,Te-gl_295.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_295.jpg,Glioma,Pituitary,0,3
+223,Te-gl_30.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_30.jpg,Glioma,No Tumor,0,2
+224,Te-gl_300.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_300.jpg,Glioma,Meningioma,0,1
+227,Te-gl_303.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_303.jpg,Glioma,No Tumor,0,2
+229,Te-gl_305.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_305.jpg,Glioma,Meningioma,0,1
+230,Te-gl_306.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_306.jpg,Glioma,Meningioma,0,1
+232,Te-gl_308.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_308.jpg,Glioma,Meningioma,0,1
+235,Te-gl_310.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_310.jpg,Glioma,No Tumor,0,2
+238,Te-gl_313.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_313.jpg,Glioma,No Tumor,0,2
+239,Te-gl_314.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_314.jpg,Glioma,Meningioma,0,1
+240,Te-gl_315.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_315.jpg,Glioma,Meningioma,0,1
+243,Te-gl_318.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_318.jpg,Glioma,No Tumor,0,2
+245,Te-gl_32.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_32.jpg,Glioma,Pituitary,0,3
+249,Te-gl_323.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_323.jpg,Glioma,No Tumor,0,2
+257,Te-gl_330.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_330.jpg,Glioma,No Tumor,0,2
+262,Te-gl_335.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_335.jpg,Glioma,Meningioma,0,1
+264,Te-gl_337.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_337.jpg,Glioma,Meningioma,0,1
+265,Te-gl_338.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_338.jpg,Glioma,Pituitary,0,3
+269,Te-gl_341.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_341.jpg,Glioma,No Tumor,0,2
+274,Te-gl_346.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_346.jpg,Glioma,Meningioma,0,1
+277,Te-gl_349.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_349.jpg,Glioma,No Tumor,0,2
+279,Te-gl_350.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_350.jpg,Glioma,No Tumor,0,2
+280,Te-gl_351.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_351.jpg,Glioma,Meningioma,0,1
+287,Te-gl_358.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_358.jpg,Glioma,No Tumor,0,2
+295,Te-gl_365.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_365.jpg,Glioma,Meningioma,0,1
+296,Te-gl_366.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_366.jpg,Glioma,Meningioma,0,1
+299,Te-gl_369.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_369.jpg,Glioma,Meningioma,0,1
+302,Te-gl_371.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_371.jpg,Glioma,Meningioma,0,1
+303,Te-gl_372.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_372.jpg,Glioma,No Tumor,0,2
+307,Te-gl_376.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_376.jpg,Glioma,No Tumor,0,2
+312,Te-gl_380.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_380.jpg,Glioma,Pituitary,0,3
+321,Te-gl_389.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_389.jpg,Glioma,Pituitary,0,3
+322,Te-gl_39.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_39.jpg,Glioma,No Tumor,0,2
+324,Te-gl_391.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_391.jpg,Glioma,No Tumor,0,2
+332,Te-gl_399.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_399.jpg,Glioma,Meningioma,0,1
+338,Te-gl_43.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_43.jpg,Glioma,No Tumor,0,2
+342,Te-gl_47.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_47.jpg,Glioma,Meningioma,0,1
+349,Te-gl_53.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_53.jpg,Glioma,No Tumor,0,2
+354,Te-gl_58.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_58.jpg,Glioma,No Tumor,0,2
+355,Te-gl_59.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_59.jpg,Glioma,No Tumor,0,2
+359,Te-gl_62.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_62.jpg,Glioma,No Tumor,0,2
+363,Te-gl_66.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_66.jpg,Glioma,No Tumor,0,2
+365,Te-gl_68.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_68.jpg,Glioma,Meningioma,0,1
+370,Te-gl_72.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_72.jpg,Glioma,No Tumor,0,2
+372,Te-gl_74.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_74.jpg,Glioma,No Tumor,0,2
+373,Te-gl_75.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_75.jpg,Glioma,Meningioma,0,1
+374,Te-gl_76.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_76.jpg,Glioma,Meningioma,0,1
+375,Te-gl_77.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_77.jpg,Glioma,Meningioma,0,1
+376,Te-gl_78.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_78.jpg,Glioma,No Tumor,0,2
+383,Te-gl_84.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_84.jpg,Glioma,No Tumor,0,2
+385,Te-gl_86.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_86.jpg,Glioma,Meningioma,0,1
+386,Te-gl_87.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_87.jpg,Glioma,Meningioma,0,1
+387,Te-gl_88.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_88.jpg,Glioma,Meningioma,0,1
+397,Te-gl_97.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_97.jpg,Glioma,No Tumor,0,2
+406,Te-aug-me_11.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_11.jpg,Meningioma,Glioma,1,0
+411,Te-aug-me_16.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_16.jpg,Meningioma,Glioma,1,0
+413,Te-aug-me_18.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_18.jpg,Meningioma,Glioma,1,0
+431,Te-aug-me_34.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_34.jpg,Meningioma,Glioma,1,0
+445,Te-aug-me_47.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_47.jpg,Meningioma,No Tumor,1,2
+449,Te-aug-me_50.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_50.jpg,Meningioma,Glioma,1,0
+459,Te-aug-me_6.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_6.jpg,Meningioma,Glioma,1,0
+479,Te-aug-me_78.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_78.jpg,Meningioma,Glioma,1,0
+481,Te-aug-me_8.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_8.jpg,Meningioma,Glioma,1,0
+483,Te-aug-me_81.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_81.jpg,Meningioma,Glioma,1,0
+495,Te-aug-me_92.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_92.jpg,Meningioma,Glioma,1,0
+496,Te-aug-me_93.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-aug-me_93.jpg,Meningioma,No Tumor,1,2
+503,Te-me_1.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_1.jpg,Meningioma,Pituitary,1,3
+509,Te-me_104.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_104.jpg,Meningioma,Glioma,1,0
+510,Te-me_105.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_105.jpg,Meningioma,No Tumor,1,2
+522,Te-me_116.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_116.jpg,Meningioma,No Tumor,1,2
+523,Te-me_117.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_117.jpg,Meningioma,No Tumor,1,2
+528,Te-me_121.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_121.jpg,Meningioma,No Tumor,1,2
+531,Te-me_124.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_124.jpg,Meningioma,Glioma,1,0
+536,Te-me_129.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_129.jpg,Meningioma,No Tumor,1,2
+538,Te-me_130.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_130.jpg,Meningioma,Pituitary,1,3
+545,Te-me_137.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_137.jpg,Meningioma,No Tumor,1,2
+546,Te-me_138.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_138.jpg,Meningioma,No Tumor,1,2
+547,Te-me_139.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_139.jpg,Meningioma,No Tumor,1,2
+553,Te-me_144.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_144.jpg,Meningioma,No Tumor,1,2
+556,Te-me_147.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_147.jpg,Meningioma,Glioma,1,0
+561,Te-me_151.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_151.jpg,Meningioma,Glioma,1,0
+566,Te-me_156.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_156.jpg,Meningioma,No Tumor,1,2
+568,Te-me_158.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_158.jpg,Meningioma,No Tumor,1,2
+573,Te-me_162.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_162.jpg,Meningioma,No Tumor,1,2
+578,Te-me_167.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_167.jpg,Meningioma,No Tumor,1,2
+580,Te-me_169.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_169.jpg,Meningioma,Pituitary,1,3
+583,Te-me_171.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_171.jpg,Meningioma,No Tumor,1,2
+587,Te-me_175.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_175.jpg,Meningioma,No Tumor,1,2
+588,Te-me_176.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_176.jpg,Meningioma,No Tumor,1,2
+593,Te-me_180.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_180.jpg,Meningioma,No Tumor,1,2
+594,Te-me_181.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_181.jpg,Meningioma,Pituitary,1,3
+595,Te-me_182.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_182.jpg,Meningioma,Pituitary,1,3
+599,Te-me_186.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_186.jpg,Meningioma,No Tumor,1,2
+604,Te-me_190.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_190.jpg,Meningioma,No Tumor,1,2
+611,Te-me_197.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_197.jpg,Meningioma,Pituitary,1,3
+623,Te-me_207.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_207.jpg,Meningioma,No Tumor,1,2
+631,Te-me_214.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_214.jpg,Meningioma,No Tumor,1,2
+645,Te-me_227.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_227.jpg,Meningioma,No Tumor,1,2
+646,Te-me_228.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_228.jpg,Meningioma,No Tumor,1,2
+650,Te-me_231.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_231.jpg,Meningioma,No Tumor,1,2
+651,Te-me_232.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_232.jpg,Meningioma,No Tumor,1,2
+654,Te-me_235.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_235.jpg,Meningioma,No Tumor,1,2
+660,Te-me_240.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_240.jpg,Meningioma,Pituitary,1,3
+663,Te-me_243.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_243.jpg,Meningioma,No Tumor,1,2
+666,Te-me_246.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_246.jpg,Meningioma,Glioma,1,0
+672,Te-me_251.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_251.jpg,Meningioma,No Tumor,1,2
+679,Te-me_258.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_258.jpg,Meningioma,Glioma,1,0
+680,Te-me_259.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_259.jpg,Meningioma,No Tumor,1,2
+684,Te-me_262.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_262.jpg,Meningioma,No Tumor,1,2
+687,Te-me_265.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_265.jpg,Meningioma,Glioma,1,0
+688,Te-me_266.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_266.jpg,Meningioma,No Tumor,1,2
+693,Te-me_270.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_270.jpg,Meningioma,No Tumor,1,2
+697,Te-me_274.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_274.jpg,Meningioma,No Tumor,1,2
+698,Te-me_275.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_275.jpg,Meningioma,Glioma,1,0
+700,Te-me_277.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_277.jpg,Meningioma,No Tumor,1,2
+702,Te-me_279.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_279.jpg,Meningioma,Glioma,1,0
+706,Te-me_282.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_282.jpg,Meningioma,Glioma,1,0
+709,Te-me_285.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_285.jpg,Meningioma,No Tumor,1,2
+713,Te-me_289.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_289.jpg,Meningioma,Glioma,1,0
+714,Te-me_29.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_29.jpg,Meningioma,No Tumor,1,2
+720,Te-me_295.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_295.jpg,Meningioma,No Tumor,1,2
+725,Te-me_31.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_31.jpg,Meningioma,No Tumor,1,2
+728,Te-me_34.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_34.jpg,Meningioma,Glioma,1,0
+730,Te-me_36.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_36.jpg,Meningioma,Glioma,1,0
+737,Te-me_42.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_42.jpg,Meningioma,No Tumor,1,2
+740,Te-me_45.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_45.jpg,Meningioma,Pituitary,1,3
+756,Te-me_6.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_6.jpg,Meningioma,No Tumor,1,2
+759,Te-me_62.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_62.jpg,Meningioma,No Tumor,1,2
+764,Te-me_67.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_67.jpg,Meningioma,Glioma,1,0
+768,Te-me_70.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_70.jpg,Meningioma,No Tumor,1,2
+776,Te-me_78.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_78.jpg,Meningioma,Glioma,1,0
+781,Te-me_82.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_82.jpg,Meningioma,Glioma,1,0
+784,Te-me_85.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_85.jpg,Meningioma,Glioma,1,0
+791,Te-me_91.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_91.jpg,Meningioma,Glioma,1,0
+792,Te-me_92.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_92.jpg,Meningioma,Pituitary,1,3
+793,Te-me_93.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_93.jpg,Meningioma,Pituitary,1,3
+794,Te-me_94.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_94.jpg,Meningioma,No Tumor,1,2
+795,Te-me_95.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_95.jpg,Meningioma,No Tumor,1,2
+857,Te-no_150.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\notumor\Te-no_150.jpg,No Tumor,Meningioma,2,1
+1144,Te-no_49.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\notumor\Te-no_49.jpg,No Tumor,Glioma,2,0
+1261,Te-pi_154.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_154.jpg,Pituitary,Glioma,3,0
+1271,Te-pi_163.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_163.jpg,Pituitary,Meningioma,3,1
+1303,Te-pi_192.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_192.jpg,Pituitary,Meningioma,3,1
+1319,Te-pi_206.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_206.jpg,Pituitary,Meningioma,3,1
+1321,Te-pi_208.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_208.jpg,Pituitary,Glioma,3,0
+1322,Te-pi_209.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_209.jpg,Pituitary,Meningioma,3,1
+1378,Te-pi_26.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_26.jpg,Pituitary,Meningioma,3,1
+1381,Te-pi_262.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_262.jpg,Pituitary,Meningioma,3,1
+1393,Te-pi_273.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_273.jpg,Pituitary,Meningioma,3,1
+1410,Te-pi_289.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_289.jpg,Pituitary,Meningioma,3,1
+1438,Te-pi_313.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_313.jpg,Pituitary,Meningioma,3,1
+1449,Te-pi_323.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_323.jpg,Pituitary,Meningioma,3,1
+1526,Te-pi_393.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_393.jpg,Pituitary,Glioma,3,0
+1567,Te-pi_7.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_7.jpg,Pituitary,Meningioma,3,1
+1569,Te-pi_71.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_71.jpg,Pituitary,Glioma,3,0
+1578,Te-pi_8.jpg,C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\pituitary\Te-pi_8.jpg,Pituitary,Meningioma,3,1

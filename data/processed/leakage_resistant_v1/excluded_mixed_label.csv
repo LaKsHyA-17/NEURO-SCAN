@@ -1,0 +1,9 @@
+path,label,orig_split,group,excluded_mixed_label
+C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Training\meningioma\Tr-me_1122.jpg,meningioma,Training,1638,True
+C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Training\meningioma\Tr-me_458.jpg,meningioma,Training,2199,True
+C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Training\meningioma\Tr-me_714.jpg,meningioma,Training,2199,True
+C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_160.jpg,glioma,Testing,1638,True
+C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\glioma\Te-gl_68.jpg,glioma,Testing,2199,True
+C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_159.jpg,meningioma,Testing,1638,True
+C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_61.jpg,meningioma,Testing,2199,True
+C:\Users\laksh_suhwwir\OneDrive\Desktop\LSN\#Neuro Scan#\data\raw\Testing\meningioma\Te-me_96.jpg,meningioma,Testing,2199,True
