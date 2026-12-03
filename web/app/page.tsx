@@ -2,293 +2,73 @@
 
 import { useState } from "react";
 
-type Prediction = {
-  class_name: string;
-  confidence: number;
-  probabilities: Record<string, number>;
+type Prediction = { class_name: string; confidence: number; probabilities?: Record<string, number>; gradcam_url?: string };
+
+const labels: Record<string, string> = {
+  glioma: "Glioma", meningioma: "Meningioma", notumor: "No tumor", no_tumor: "No tumor", pituitary: "Pituitary tumor",
 };
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
-
-const CLASS_LABELS: Record<string, string> = {
-  glioma: "Glioma",
-  meningioma: "Meningioma",
-  notumor: "No Tumor",
-  "no tumor": "No Tumor",
-  pituitary: "Pituitary",
-};
-
-function formatClassName(value: string) {
-  return CLASS_LABELS[value.toLowerCase()] ?? value;
-}
-
-function formatPercent(value: number) {
-  // The API returns confidence/probabilities as values from 0 to 1.
-  return `${(value * 100).toFixed(2)}%`;
-}
 
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState("");
   const [result, setResult] = useState<Prediction | null>(null);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
 
-  function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
-    const selectedFile = event.target.files?.[0];
-
-    setResult(null);
-    setError("");
-
-    if (!selectedFile) {
-      setFile(null);
-      setPreview("");
-      return;
-    }
-
-    if (!selectedFile.type.startsWith("image/")) {
-      setFile(null);
-      setPreview("");
-      setError("Please select an image file.");
-      return;
-    }
-
-    setFile(selectedFile);
-    setPreview(URL.createObjectURL(selectedFile));
+  function chooseFile(next: File | null) {
+    setFile(next); setResult(null); setError("");
+    if (preview) URL.revokeObjectURL(preview);
+    setPreview(next ? URL.createObjectURL(next) : "");
   }
 
-  async function handlePredict() {
-    if (!file) {
-      setError("Choose an MRI image first.");
-      return;
-    }
-
-    if (!API_URL) {
-      setError(
-        "The API URL is not configured. Add NEXT_PUBLIC_API_URL in Vercel Environment Variables, then redeploy."
-      );
-      return;
-    }
-
-    setLoading(true);
-    setError("");
-    setResult(null);
-
+  async function predict() {
+    if (!file) return;
+    if (!apiUrl) { setError("Prediction service is not configured yet. Set NEXT_PUBLIC_API_URL after the Python inference API is deployed."); return; }
+    setBusy(true); setError(""); setResult(null);
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const response = await fetch(`${API_URL}/predict`, {
-        method: "POST",
-        body: formData,
-      });
-
+      const body = new FormData(); body.append("file", file);
+      const response = await fetch(`${apiUrl}/predict`, { method: "POST", body });
+      if (!response.ok) throw new Error(`Prediction service returned ${response.status}. Check that the API is running and allows requests from this site.`);
       const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.detail || data.message || `Request failed (${response.status})`
-        );
-      }
-
-      // The API response uses "prediction" and "class_probabilities".
-      const className = data.class_name ?? data.prediction;
-      const confidence = data.confidence;
-      const probabilities =
-        data.probabilities ?? data.class_probabilities ?? {};
-
-      if (
-        typeof className !== "string" ||
-        typeof confidence !== "number"
-      ) {
-        throw new Error("The API returned an unexpected response format.");
-      }
-
-      setResult({
-        class_name: className,
-        confidence,
-        probabilities,
-      });
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Could not connect to the prediction API."
-      );
-    } finally {
-      setLoading(false);
-    }
+      if (!data.class_name || typeof data.confidence !== "number") throw new Error("Unexpected API response. Expected class_name and confidence fields.");
+      setResult(data as Prediction);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not reach the prediction service.");
+    } finally { setBusy(false); }
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 px-4 py-10 text-slate-100">
-      <div className="mx-auto max-w-5xl">
-        <header className="mb-10 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
-            Deep Learning Research Project
-          </p>
-
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Neuro Scan
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-slate-300">
-            Brain MRI tumor classification using a ResNet-18 deep learning
-            model.
-          </p>
-        </header>
-
-        <section className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
-            <h2 className="text-xl font-semibold">Upload MRI image</h2>
-            <p className="mt-2 text-sm text-slate-400">
-              Select an image in JPG, JPEG, or PNG format.
-            </p>
-
-            <label className="mt-6 flex min-h-56 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-700 bg-slate-950 p-4 text-center transition hover:border-cyan-500">
-              {preview ? (
-                // The selected image is displayed locally in the browser.
-                <img
-                  src={preview}
-                  alt="Selected MRI preview"
-                  className="max-h-64 max-w-full rounded-lg object-contain"
-                />
-              ) : (
-                <>
-                  <span className="text-4xl text-cyan-400">＋</span>
-                  <span className="mt-3 font-medium">
-                    Choose an MRI image
-                  </span>
-                  <span className="mt-1 text-sm text-slate-500">
-                    Click here to browse your files
-                  </span>
-                </>
-              )}
-
-              <input
-                type="file"
-                accept="image/png,image/jpeg,image/jpg"
-                onChange={handleFileChange}
-                className="sr-only"
-              />
+    <main>
+      <nav className="nav wrap"><a className="brand" href="#"><span className="brand-mark">N</span> NEURO<span className="brand-light">SCAN</span></a><a className="nav-link" href="#about">About the project ↗</a></nav>
+      <section className="hero wrap">
+        <div className="eyebrow"><span className="pulse" /> DEEP LEARNING · RESEARCH PROJECT</div>
+        <h1>Brain MRI.<br /><span>Made more</span> understandable.</h1>
+        <p className="hero-copy">An educational interface for exploring how a deep learning model classifies brain MRI slices. Upload an image to try the model when the prediction service is connected.</p>
+        <div className="hero-tags"><span>ResNet18</span><span>4 image classes</span><span>Grad-CAM research</span></div>
+      </section>
+      <section className="workspace wrap">
+        <div className="section-heading"><div><p className="kicker">MODEL EXPLORER / 01</p><h2>Explore an MRI image</h2></div><span className={apiUrl ? "status ready" : "status"}><i />{apiUrl ? "API configured" : "API not connected"}</span></div>
+        <div className="explorer">
+          <div className="upload-panel">
+            <div className="panel-top"><span>01 / IMAGE INPUT</span><span>JPG · PNG</span></div>
+            <label className="dropzone">
+              {preview ? <img src={preview} alt="Selected MRI preview" /> : <div className="upload-placeholder"><span className="upload-icon">＋</span><strong>Choose an MRI image</strong><span>Browse your device · JPG or PNG</span></div>}
+              <input type="file" accept="image/png,image/jpeg,.jpg,.jpeg" onChange={e => chooseFile(e.target.files?.[0] ?? null)} />
             </label>
-
-            {file && (
-              <p className="mt-3 break-all text-sm text-slate-400">
-                Selected: {file.name}
-              </p>
-            )}
-
-            <button
-              type="button"
-              onClick={handlePredict}
-              disabled={!file || loading}
-              className="mt-5 w-full rounded-xl bg-cyan-500 px-5 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {loading ? "Analyzing image..." : "Run classification"}
-            </button>
-
-            {error && (
-              <p
-                role="alert"
-                className="mt-4 rounded-lg border border-red-900 bg-red-950/50 p-3 text-sm text-red-300"
-              >
-                {error}
-              </p>
-            )}
+            <p className="privacy-note">Use only sample or non-identifiable images. Do not upload real patient data.</p>
+            <button className="primary" disabled={!file || busy} onClick={predict}>{busy ? "Running model…" : "Run classification"} <span>↗</span></button>
+            {error && <p className="error" role="alert">{error}</p>}
           </div>
-
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
-            <h2 className="text-xl font-semibold">Prediction result</h2>
-
-            {!result && !loading && (
-              <div className="mt-6 flex min-h-56 items-center justify-center rounded-xl bg-slate-950 p-6 text-center text-slate-500">
-                Your classification result will appear here.
-              </div>
-            )}
-
-            {loading && (
-              <div className="mt-6 flex min-h-56 items-center justify-center rounded-xl bg-slate-950 p-6 text-center text-cyan-300">
-                Sending image to the prediction API…
-              </div>
-            )}
-
-            {result && (
-              <div className="mt-6 rounded-xl bg-slate-950 p-5">
-                <p className="text-sm uppercase tracking-wider text-slate-400">
-                  Predicted class
-                </p>
-
-                <p className="mt-2 text-3xl font-bold text-cyan-300">
-                  {formatClassName(result.class_name)}
-                </p>
-
-                <div className="mt-5 flex items-center justify-between gap-4">
-                  <span className="text-slate-400">Model confidence</span>
-                  <span className="font-semibold">
-                    {formatPercent(result.confidence)}
-                  </span>
-                </div>
-
-                <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-800">
-                  <div
-                    className="h-full rounded-full bg-cyan-400"
-                    style={{
-                      width: `${Math.max(
-                        0,
-                        Math.min(100, result.confidence * 100)
-                      )}%`,
-                    }}
-                  />
-                </div>
-
-                {Object.keys(result.probabilities).length > 0 && (
-                  <div className="mt-6">
-                    <h3 className="mb-3 font-semibold">
-                      Class probabilities
-                    </h3>
-
-                    <div className="space-y-3">
-                      {Object.entries(result.probabilities).map(
-                        ([name, probability]) => (
-                          <div key={name}>
-                            <div className="mb-1 flex justify-between gap-3 text-sm">
-                              <span className="text-slate-300">
-                                {formatClassName(name)}
-                              </span>
-                              <span className="text-slate-400">
-                                {formatPercent(probability)}
-                              </span>
-                            </div>
-
-                            <div className="h-2 overflow-hidden rounded-full bg-slate-800">
-                              <div
-                                className="h-full rounded-full bg-cyan-600"
-                                style={{
-                                  width: `${Math.max(
-                                    0,
-                                    Math.min(100, probability * 100)
-                                  )}%`,
-                                }}
-                              />
-                            </div>
-                          </div>
-                        )
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
+          <div className="result-panel">
+            <div className="panel-top"><span>02 / MODEL OUTPUT</span><span>INFERENCE</span></div>
+            {result ? <div className="result-content"><p className="kicker">PREDICTED CLASS</p><h3>{labels[result.class_name.toLowerCase()] ?? result.class_name}</h3><div className="confidence"><span>Model confidence</span><strong>{(result.confidence * 100).toFixed(1)}%</strong></div>{result.probabilities && <div className="probabilities">{Object.entries(result.probabilities).map(([name,value])=><div className="prob-row" key={name}><span>{labels[name.toLowerCase()] ?? name}</span><div className="bar"><i style={{width:`${Math.max(0,Math.min(100,value*100))}%`}} /></div><b>{(value*100).toFixed(1)}%</b></div>)}</div>}{result.gradcam_url && <img className="cam" src={result.gradcam_url} alt="Grad-CAM visualization returned by the model" />}</div> : <div className="empty-result"><div className="orbit"><span>?</span></div><strong>Results will appear here</strong><p>Choose an image and run classification to view the model output.</p><small>NO IMAGE ANALYZED YET</small></div>}
           </div>
-        </section>
-
-        <footer className="mt-8 rounded-xl border border-amber-900/60 bg-amber-950/30 p-4 text-sm leading-6 text-amber-200">
-          <strong>Research and education only.</strong> This model is not a
-          medical device and cannot diagnose or rule out a tumor. Do not use
-          its output for medical decisions or upload real patient data.
-        </footer>
-      </div>
+        </div>
+        <p className="api-note">This interface needs a separately deployed Python inference API. It sends the selected file to <code>/predict</code>; no prediction is simulated in this frontend.</p>
+      </section>
+      <section className="about wrap" id="about"><div><p className="kicker">ABOUT NEURO SCAN</p><h2>A learning project,<br/>not a medical device.</h2></div><div className="about-copy"><p>Neuro Scan explores brain MRI image classification with deep learning. The research workflow includes dataset auditing, image preprocessing, model evaluation, and visual explanations.</p><p className="disclaimer">This project is for education and research only. It is not clinically validated and must not be used for diagnosis or medical decisions. Model confidence is not a calibrated probability.</p><a href="https://github.com/LaKsHyA-17/NEURO-SCAN" target="_blank" rel="noreferrer">View source on GitHub ↗</a></div></section>
+      <footer className="wrap footer"><span>NEURO SCAN <span className="brand-light">/ BRAIN MRI CLASSIFICATION</span></span><span>Built for learning · Not for diagnosis</span></footer>
     </main>
   );
 }
