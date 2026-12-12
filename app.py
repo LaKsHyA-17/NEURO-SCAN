@@ -1,3 +1,4 @@
+
 from pathlib import Path
 from io import BytesIO
 import os
@@ -35,6 +36,10 @@ LABELS = {
     "pituitary": "Pituitary"
 }
 
+DEVICE = torch.device("cpu")
+
+MAX_FILE_SIZE = 10 * 1024 * 1024
+
 
 # ==========================================
 # 2. IMAGE PREPROCESSING
@@ -56,7 +61,10 @@ transform = transforms.Compose([
 
 app = FastAPI(
     title="Neuro Scan API",
-    description="Brain MRI Tumor Classification using ResNet18",
+    description=(
+        "Brain MRI Tumor Classification "
+        "using a trained ResNet18 model."
+    ),
     version="1.0.0"
 )
 
@@ -65,9 +73,6 @@ app = FastAPI(
 # 4. CORS CONFIGURATION
 # ==========================================
 
-# Set FRONTEND_ORIGIN in Render environment variables
-# to your actual deployed Vercel frontend URL.
-
 frontend_origin = os.getenv(
     "FRONTEND_ORIGIN",
     "https://neuro-scan-one.vercel.app"
@@ -75,7 +80,10 @@ frontend_origin = os.getenv(
 
 allowed_origins = [
     frontend_origin,
-    "http://localhost:3000"
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:3001"
 ]
 
 app.add_middleware(
@@ -93,7 +101,7 @@ app.add_middleware(
 
 if not MODEL_PATH.exists():
     raise FileNotFoundError(
-        f"Trained model not found at: {MODEL_PATH}"
+        f"Trained model not found: {MODEL_PATH}"
     )
 
 model = models.resnet18(weights=None)
@@ -105,21 +113,28 @@ model.fc = nn.Sequential(
     nn.Linear(in_features, len(CLASSES))
 )
 
-# Load trained model weights
-state = torch.load(
-    MODEL_PATH,
-    map_location="cpu"
-)
+try:
+    state = torch.load(
+        MODEL_PATH,
+        map_location=DEVICE
+    )
 
-model.load_state_dict(state)
+    model.load_state_dict(state)
 
-model.eval()
-
-DEVICE = torch.device("cpu")
+except Exception as error:
+    raise RuntimeError(
+        f"Could not load ResNet18 weights: {error}"
+    )
 
 model.to(DEVICE)
+model.eval()
 
-print("Neuro Scan ResNet18 model loaded successfully!")
+print("=" * 45)
+print("NEURO SCAN MODEL LOADED SUCCESSFULLY")
+print("Model: ResNet18")
+print(f"Device: {DEVICE}")
+print(f"Classes: {CLASSES}")
+print("=" * 45)
 
 
 # ==========================================
@@ -133,6 +148,7 @@ def home():
         "project": "Neuro Scan",
         "message": "Brain MRI Tumor Classification API",
         "status": "Running",
+        "version": "1.0.0",
         "model": "ResNet18",
         "classes": [
             "Glioma",
@@ -153,6 +169,7 @@ def health_check():
     return {
         "status": "healthy",
         "model_loaded": True,
+        "model": "ResNet18",
         "device": str(DEVICE)
     }
 
@@ -166,9 +183,10 @@ def model_info():
 
     return {
         "model_name": "ResNet18",
-        "input_size": "224x224",
         "framework": "PyTorch",
+        "input_size": "224x224",
         "device": str(DEVICE),
+        "number_of_classes": len(CLASSES),
         "classes": [
             "Glioma",
             "Meningioma",
@@ -179,13 +197,30 @@ def model_info():
 
 
 # ==========================================
-# 9. PREDICTION ENDPOINT
+# 9. AVAILABLE CLASSES ENDPOINT
+# ==========================================
+
+@app.get("/classes")
+def get_classes():
+
+    return {
+        "classes": [
+            "Glioma",
+            "Meningioma",
+            "No Tumor",
+            "Pituitary"
+        ]
+    }
+
+
+# ==========================================
+# 10. PREDICTION ENDPOINT
 # ==========================================
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
 
-    # Check file type
+    # Check file content type
     if file.content_type not in [
         "image/jpeg",
         "image/png"
@@ -202,18 +237,28 @@ async def predict(file: UploadFile = File(...)):
         image_bytes = await file.read()
 
         if not image_bytes:
+
             raise HTTPException(
                 status_code=400,
                 detail="Uploaded image is empty."
             )
 
-        # Limit upload size to 10 MB
-        if len(image_bytes) > 10 * 1024 * 1024:
+        # Check image size
+        if len(image_bytes) > MAX_FILE_SIZE:
+
             raise HTTPException(
                 status_code=413,
                 detail="Image size must be less than 10 MB."
             )
 
+        # Open image
+        image = Image.open(
+            BytesIO(image_bytes)
+        )
+
+        image.verify()
+
+        # Reopen and convert image to RGB
         image = Image.open(
             BytesIO(image_bytes)
         ).convert("RGB")
@@ -221,27 +266,50 @@ async def predict(file: UploadFile = File(...)):
     except HTTPException:
         raise
 
-    except (UnidentifiedImageError, OSError):
+    except (
+        UnidentifiedImageError,
+        OSError,
+        ValueError
+    ):
+
         raise HTTPException(
             status_code=400,
             detail="Could not read the uploaded image."
         )
 
     except Exception:
+
         raise HTTPException(
             status_code=400,
             detail="Invalid image file."
         )
 
-    # Preprocess image
-    input_tensor = transform(image).unsqueeze(0)
+    # ======================================
+    # IMAGE PREPROCESSING
+    # ======================================
 
-    input_tensor = input_tensor.to(DEVICE)
-
-    # Run model prediction
     try:
 
-        with torch.no_grad():
+        input_tensor = transform(image)
+
+        input_tensor = input_tensor.unsqueeze(0)
+
+        input_tensor = input_tensor.to(DEVICE)
+
+    except Exception as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail=f"Image preprocessing failed: {error}"
+        )
+
+    # ======================================
+    # MODEL PREDICTION
+    # ======================================
+
+    try:
+
+        with torch.inference_mode():
 
             logits = model(input_tensor)
 
@@ -260,7 +328,10 @@ async def predict(file: UploadFile = File(...)):
             probabilities[predicted_index].item()
         )
 
-        # Prepare class probabilities
+        # ==================================
+        # CLASS PROBABILITIES
+        # ==================================
+
         class_probabilities = {
             LABELS[class_name]: float(
                 probabilities[index].item()
@@ -268,36 +339,45 @@ async def predict(file: UploadFile = File(...)):
             for index, class_name in enumerate(CLASSES)
         }
 
-        # Return prediction result
+        # ==================================
+        # RESPONSE
+        # ==================================
+
         return {
             "success": True,
             "filename": file.filename,
             "class_name": LABELS[predicted_class],
             "confidence": confidence,
             "probabilities": class_probabilities,
-            "model": "ResNet18"
+            "model": "ResNet18",
+            "device": str(DEVICE),
+            "disclaimer": (
+                "Educational research demonstration only. "
+                "Not intended for medical diagnosis."
+            )
         }
 
     except Exception as error:
 
+        print("Prediction error:", str(error))
+
         raise HTTPException(
             status_code=500,
-            detail=f"Prediction failed: {str(error)}"
+            detail="Prediction failed. Please try again."
         )
 
 
 # ==========================================
-# 10. AVAILABLE CLASSES ENDPOINT
+# 11. RUN CONFIGURATION
 # ==========================================
 
-@app.get("/classes")
-def get_classes():
+if __name__ == "__main__":
 
-    return {
-        "classes": [
-            "Glioma",
-            "Meningioma",
-            "No Tumor",
-            "Pituitary"
-        ]
-    }
+    import uvicorn
+
+    uvicorn.run(
+        "app:app",
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", 8000)),
+        reload=False
+    )

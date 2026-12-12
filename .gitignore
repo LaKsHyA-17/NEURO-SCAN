@@ -21,3 +21,15 @@ data/processed/
 # OS files
 .DS_Store
 Thumbs.db
+# Next.js frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Frontend environment variables
+frontend/.env*
+!frontend/.env.example
+
+# Build outputs
+frontend/build/
+frontend/dist/
