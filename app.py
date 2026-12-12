@@ -1,5 +1,6 @@
 from pathlib import Path
 from io import BytesIO
+import os
 
 import torch
 import torch.nn as nn
@@ -28,17 +29,22 @@ transform = transforms.Compose([
     transforms.Normalize(MEAN, STD),
 ])
 
-app = FastAPI(title="Neuro Scan API")
+app = FastAPI(title="Neuro Scan API", version="1.0.0")
 
-# Allows your deployed Vercel frontend to call this API.
+# Set FRONTEND_ORIGIN on Render to the deployed Vercel URL.
+# Multiple origins can be comma-separated. localhost is retained for local testing.
+frontend_origins = [
+    origin.strip()
+    for origin in os.getenv("FRONTEND_ORIGIN", "").split(",")
+    if origin.strip()
+]
+allowed_origins = ["http://localhost:3000", *frontend_origins]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://neuro-scan-one.vercel.app",
-        "http://localhost:3000",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=allowed_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -62,6 +68,11 @@ def health_check():
     return {"status": "Neuro Scan API is running"}
 
 
+@app.get("/health")
+def health():
+    return {"status": "ok", "model_loaded": True}
+
+
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
     if file.content_type not in ["image/jpeg", "image/png"]:
@@ -78,10 +89,12 @@ async def predict(file: UploadFile = File(...)):
             status_code=400,
             detail="Could not read the uploaded image.",
         )
+    finally:
+        await file.close()
 
     input_tensor = transform(image).unsqueeze(0)
 
-    with torch.no_grad():
+    with torch.inference_mode():
         logits = model(input_tensor)
         probabilities = torch.softmax(logits, dim=1)[0]
         predicted_index = int(probabilities.argmax())
