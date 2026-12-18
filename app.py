@@ -46,17 +46,22 @@ app = FastAPI(
 
 
 # ============================================================
-# 3. CORS CONFIGURATION
+# 3. CORS CONFIGURATION - FIXED
 # ============================================================
 
-# Add your production Vercel domain.
 allowed_origins = [
-    "https://neuro-scan-b0nkk69e1-lex-i1.vercel.app",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+
+    # Known Vercel production domains
+    "https://neuro-scan.vercel.app",
+    "https://neuro-scan-b0nkk69e1-lex-i1.vercel.app",
 ]
 
-# Optional: additional frontend origins from Render environment.
+# Accept Vercel preview and deployment domains.
+allowed_origin_regex = r"https://[a-zA-Z0-9-]+\.vercel\.app"
+
+# Optional additional frontend origins from environment.
 frontend_origin = os.getenv("FRONTEND_ORIGIN", "")
 
 if frontend_origin:
@@ -74,6 +79,7 @@ allowed_origins = list(set(allowed_origins))
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
+    allow_origin_regex=allowed_origin_regex,
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -85,13 +91,16 @@ app.add_middleware(
 # ============================================================
 
 transform = transforms.Compose([
+
     transforms.Resize((224, 224)),
+
     transforms.ToTensor(),
 
     transforms.Normalize(
         mean=[0.485, 0.456, 0.406],
         std=[0.229, 0.224, 0.225]
     )
+
 ])
 
 
@@ -102,6 +111,7 @@ transform = transforms.Compose([
 def load_model():
 
     if not MODEL_PATH.exists():
+
         raise FileNotFoundError(
             f"Model weights not found: {MODEL_PATH}"
         )
@@ -128,15 +138,19 @@ def load_model():
     if isinstance(checkpoint, dict):
 
         if "state_dict" in checkpoint:
+
             state_dict = checkpoint["state_dict"]
 
         elif "model_state_dict" in checkpoint:
+
             state_dict = checkpoint["model_state_dict"]
 
         else:
+
             state_dict = checkpoint
 
     else:
+
         state_dict = checkpoint
 
     # Remove DataParallel prefixes if present.
@@ -147,6 +161,7 @@ def load_model():
         new_key = key
 
         if new_key.startswith("module."):
+
             new_key = new_key.replace("module.", "", 1)
 
         cleaned_state_dict[new_key] = value
@@ -167,6 +182,7 @@ def load_model():
 # ============================================================
 
 model = None
+
 model_loading_error = None
 
 try:
@@ -334,11 +350,14 @@ async def predict(file: UploadFile = File(...)):
         probability_values = probabilities[0].tolist()
 
         class_probabilities = {
+
             CLASS_NAMES[index]: round(
                 probability_values[index] * 100,
                 2
             )
+
             for index in range(len(CLASS_NAMES))
+
         }
 
         return {
@@ -386,10 +405,15 @@ async def startup_event():
     print("       NEURO SCAN API STARTED")
     print("----------------------------------------")
 
-    print("Model:", "Loaded" if model is not None else "Not Loaded")
+    print(
+        "Model:",
+        "Loaded" if model is not None else "Not Loaded"
+    )
 
     print("Device:", DEVICE)
 
     print("Allowed origins:", allowed_origins)
+
+    print("Vercel origin regex:", allowed_origin_regex)
 
     print("----------------------------------------")
