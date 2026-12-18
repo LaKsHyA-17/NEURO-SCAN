@@ -18,7 +18,7 @@ import {
 // 1. API CONFIGURATION
 // ==========================================
 
-const API_URL = "https://neuro-scan-api-756o.onrender.com";
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "https://neuro-scan-api-7560.onrender.com").trim().replace(/\/+$/, "");
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
