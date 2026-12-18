@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: neuro-scan-api
+    runtime: python
+    plan: free
+    buildCommand: pip install --no-cache-dir torch==2.5.1+cpu torchvision==0.20.1+cpu --index-url https://download.pytorch.org/whl/cpu && pip install --no-cache-dir -r render-requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: FRONTEND_ORIGIN
+        sync: false
