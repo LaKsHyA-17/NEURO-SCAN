@@ -1,4 +1,4 @@
-# Python virtual environments
+# Virtual environments
 .venv/
 venv/
 env/
@@ -8,28 +8,28 @@ __pycache__/
 *.py[cod]
 *.pyo
 
-# Dataset (keep raw/processed data out of deployment commits unless intentionally needed)
+# Dataset
 data/raw/
 data/processed/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Node / Next.js
-node_modules/
-.next/
-out/
-.vercel/
-frontend/node_modules/
-frontend/.next/
-
 # Environment secrets
 .env
-.env.*
-!.env.example
-frontend/.env.local
 
-# OS / editor files
+# OS files
 .DS_Store
 Thumbs.db
-.vscode/
+# Next.js frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Frontend environment variables
+frontend/.env*
+!frontend/.env.example
+
+# Build outputs
+frontend/build/
+frontend/dist/

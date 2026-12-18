@@ -1,262 +1,434 @@
-from pathlib import Path
-from io import BytesIO
+
+import io
 import os
+from pathlib import Path
 
 import torch
 import torch.nn as nn
+
 from PIL import Image, UnidentifiedImageError
+from torchvision import models, transforms
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from torchvision import models, transforms
 
 
-# --------------------------------------------------
-# 1. PATHS AND CONFIGURATION
-# --------------------------------------------------
+# ============================================================
+# 1. PROJECT CONFIGURATION
+# ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent
+
 MODEL_PATH = BASE_DIR / "models" / "resnet18_clean.pth"
 
 DEVICE = torch.device("cpu")
 
-CLASSES = [
-    "glioma",
-    "meningioma",
-    "notumor",
-    "pituitary",
+PROJECT_NAME = "Neuro Scan"
+
+MODEL_NAME = "ResNet18"
+
+CLASS_NAMES = [
+    "Glioma",
+    "Meningioma",
+    "No Tumor",
+    "Pituitary"
 ]
 
-LABELS = {
-    "glioma": "Glioma",
-    "meningioma": "Meningioma",
-    "notumor": "No Tumor",
-    "pituitary": "Pituitary",
-}
+MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
 
 
-# --------------------------------------------------
-# 2. IMAGE PREPROCESSING
-# --------------------------------------------------
-
-MEAN = [0.485, 0.456, 0.406]
-STD = [0.229, 0.224, 0.225]
-
-transform = transforms.Compose([
-    transforms.Resize((224, 224)),
-    transforms.ToTensor(),
-    transforms.Normalize(MEAN, STD),
-])
-
-
-# --------------------------------------------------
-# 3. FASTAPI APPLICATION
-# --------------------------------------------------
+# ============================================================
+# 2. FASTAPI APPLICATION
+# ============================================================
 
 app = FastAPI(
     title="Neuro Scan API",
     description="Brain MRI Tumor Classification using ResNet18",
-    version="1.0.0",
+    version="1.0.0"
 )
 
 
-# --------------------------------------------------
-# 4. CORS CONFIGURATION
-# --------------------------------------------------
-
-frontend_origins = [
-    origin.strip()
-    for origin in os.getenv("FRONTEND_ORIGIN", "").split(",")
-    if origin.strip()
-]
-
-allowed_origins = [
-    "http://localhost:3000",
-    "https://neuro-scan-one.vercel.app",
-    *frontend_origins,
-]
+# ============================================================
+# 3. CORS CONFIGURATION
+# ============================================================
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=list(set(allowed_origins)),
+
+    allow_origins=[
+        "https://neuro-scan-one.vercel.app",
+        "https://neuro-scan-n2tovcmrz-lex-i1.vercel.app",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000"
+    ],
+
+    # Allows other Vercel preview and deployment domains.
+    allow_origin_regex=r"https://.*\.vercel\.app",
+
     allow_credentials=True,
+
     allow_methods=["*"],
+
     allow_headers=["*"],
 )
 
 
-# --------------------------------------------------
-# 5. LOAD TRAINED RESNET18 MODEL
-# --------------------------------------------------
+# ============================================================
+# 4. IMAGE PREPROCESSING
+# ============================================================
 
-if not MODEL_PATH.exists():
-    raise FileNotFoundError(
-        f"Trained model not found at: {MODEL_PATH}"
+transform = transforms.Compose([
+    transforms.Resize((224, 224)),
+
+    transforms.ToTensor(),
+
+    transforms.Normalize(
+        mean=[0.485, 0.456, 0.406],
+        std=[0.229, 0.224, 0.225]
+    )
+])
+
+
+# ============================================================
+# 5. RESNET18 MODEL ARCHITECTURE
+# ============================================================
+
+def create_model():
+
+    model = models.resnet18(weights=None)
+
+    input_features = model.fc.in_features
+
+    model.fc = nn.Sequential(
+        nn.Dropout(0.3),
+        nn.Linear(input_features, 4)
     )
 
-model = models.resnet18(weights=None)
-
-in_features = model.fc.in_features
-
-model.fc = nn.Sequential(
-    nn.Dropout(0.3),
-    nn.Linear(in_features, len(CLASSES)),
-)
-
-state = torch.load(
-    MODEL_PATH,
-    map_location=DEVICE,
-    weights_only=True,
-)
-
-model.load_state_dict(state)
-model.to(DEVICE)
-model.eval()
+    return model
 
 
-# --------------------------------------------------
-# 6. HOME ENDPOINT
-# --------------------------------------------------
+# ============================================================
+# 6. LOAD TRAINED MODEL
+# ============================================================
+
+model = None
+
+
+def load_model():
+
+    global model
+
+    if not MODEL_PATH.exists():
+
+        raise FileNotFoundError(
+            f"Model weights not found: {MODEL_PATH}"
+        )
+
+    loaded_model = create_model()
+
+    checkpoint = torch.load(
+        MODEL_PATH,
+        map_location=DEVICE,
+        weights_only=True
+    )
+
+    # Support either a direct state dictionary or a
+    # checkpoint containing the state dictionary.
+    if isinstance(checkpoint, dict):
+
+        if "state_dict" in checkpoint:
+            state_dict = checkpoint["state_dict"]
+
+        elif "model_state_dict" in checkpoint:
+            state_dict = checkpoint["model_state_dict"]
+
+        else:
+            state_dict = checkpoint
+
+    else:
+        state_dict = checkpoint
+
+    # Handle weights saved using DataParallel.
+    cleaned_state_dict = {}
+
+    for key, value in state_dict.items():
+
+        if key.startswith("module."):
+            key = key.replace("module.", "", 1)
+
+        cleaned_state_dict[key] = value
+
+    loaded_model.load_state_dict(
+        cleaned_state_dict,
+        strict=True
+    )
+
+    loaded_model.to(DEVICE)
+
+    loaded_model.eval()
+
+    model = loaded_model
+
+    print("====================================")
+    print("NEURO SCAN MODEL LOADED SUCCESSFULLY")
+    print("Architecture: ResNet18")
+    print("Device:", DEVICE)
+    print("Classes:", CLASS_NAMES)
+    print("====================================")
+
+
+# Load model when the application starts.
+try:
+
+    load_model()
+
+except Exception as error:
+
+    print("MODEL LOADING ERROR:", str(error))
+
+    raise RuntimeError(
+        "Unable to load Neuro Scan model. "
+        "Check models/resnet18_clean.pth."
+    ) from error
+
+
+# ============================================================
+# 7. HOME ROUTE
+# ============================================================
 
 @app.get("/")
-def home():
+async def home():
+
     return {
-        "project": "Neuro Scan",
-        "status": "API is running",
-        "model": "ResNet18",
-        "classes": [
-            "Glioma",
-            "Meningioma",
-            "No Tumor",
-            "Pituitary",
-        ],
-        "prediction_endpoint": "/predict",
+        "success": True,
+        "project": PROJECT_NAME,
+        "message": "Neuro Scan API is running.",
+        "model": MODEL_NAME,
         "documentation": "/docs",
+        "health": "/health"
     }
 
 
-# --------------------------------------------------
-# 7. HEALTH CHECK ENDPOINT
-# --------------------------------------------------
+# ============================================================
+# 8. HEALTH CHECK
+# ============================================================
 
 @app.get("/health")
-def health_check():
+async def health_check():
+
     return {
+        "success": True,
         "status": "healthy",
-        "model_loaded": True,
-        "device": str(DEVICE),
+        "project": PROJECT_NAME,
+        "model_loaded": model is not None,
+        "device": str(DEVICE)
     }
 
 
-# --------------------------------------------------
-# 8. MRI PREDICTION ENDPOINT
-# --------------------------------------------------
+# ============================================================
+# 9. MODEL INFORMATION
+# ============================================================
+
+@app.get("/model-info")
+async def model_info():
+
+    return {
+        "project": PROJECT_NAME,
+        "model": MODEL_NAME,
+        "architecture": "ResNet18",
+        "input_size": "224x224",
+        "number_of_classes": len(CLASS_NAMES),
+        "classes": CLASS_NAMES,
+        "device": str(DEVICE)
+    }
+
+
+# ============================================================
+# 10. GET CLASS NAMES
+# ============================================================
+
+@app.get("/classes")
+async def get_classes():
+
+    return {
+        "success": True,
+        "classes": CLASS_NAMES,
+        "total_classes": len(CLASS_NAMES)
+    }
+
+
+# ============================================================
+# 11. MRI PREDICTION ENDPOINT
+# ============================================================
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
 
-    # Validate file type
-    if file.content_type not in [
-        "image/jpeg",
-        "image/png",
-    ]:
+    # Check whether model is available.
+    if model is None:
+
         raise HTTPException(
-            status_code=400,
-            detail="Please upload a JPG or PNG image.",
+            status_code=503,
+            detail="Prediction model is not available."
         )
 
-    # Read uploaded image
+    # Validate filename.
+    if not file.filename:
+
+        raise HTTPException(
+            status_code=400,
+            detail="No filename provided."
+        )
+
+    # Validate image extension.
+    extension = Path(file.filename).suffix.lower()
+
+    if extension not in [".jpg", ".jpeg", ".png"]:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Only JPG and PNG images are supported."
+        )
+
     try:
+
+        # Read uploaded image.
         image_bytes = await file.read()
 
-        if not image_bytes:
+        # Validate file size.
+        if len(image_bytes) == 0:
+
             raise HTTPException(
                 status_code=400,
-                detail="Uploaded file is empty.",
+                detail="Uploaded file is empty."
             )
 
+        if len(image_bytes) > MAX_FILE_SIZE:
+
+            raise HTTPException(
+                status_code=413,
+                detail="Image size must be less than 10 MB."
+            )
+
+        # Open image safely.
         image = Image.open(
-            BytesIO(image_bytes)
-        ).convert("RGB")
-
-    except HTTPException:
-        raise
-
-    except (UnidentifiedImageError, OSError):
-        raise HTTPException(
-            status_code=400,
-            detail="Could not read the uploaded image.",
+            io.BytesIO(image_bytes)
         )
 
-    except Exception:
-        raise HTTPException(
-            status_code=400,
-            detail="Invalid image file.",
-        )
+        # Convert image to RGB.
+        image = image.convert("RGB")
 
-    # Preprocess image
-    input_tensor = transform(image).unsqueeze(0)
-    input_tensor = input_tensor.to(DEVICE)
+        # Apply preprocessing.
+        image_tensor = transform(image)
 
-    # Perform prediction
-    try:
+        # Add batch dimension.
+        image_tensor = image_tensor.unsqueeze(0)
+
+        image_tensor = image_tensor.to(DEVICE)
+
+        # Perform prediction.
         with torch.inference_mode():
 
-            logits = model(input_tensor)
+            outputs = model(image_tensor)
 
             probabilities = torch.softmax(
-                logits,
-                dim=1,
-            )[0]
-
-            predicted_index = int(
-                probabilities.argmax().item()
+                outputs,
+                dim=1
             )
 
-    except Exception:
+            confidence, predicted_index = torch.max(
+                probabilities,
+                dim=1
+            )
+
+        # Extract prediction.
+        predicted_index = predicted_index.item()
+
+        confidence_value = confidence.item()
+
+        predicted_class = CLASS_NAMES[predicted_index]
+
+        # Convert probabilities into JSON-compatible values.
+        probability_values = probabilities[0].tolist()
+
+        class_probabilities = {
+            CLASS_NAMES[index]: float(probability_values[index])
+            for index in range(len(CLASS_NAMES))
+        }
+
+        # Return result.
+        return {
+            "success": True,
+
+            "project": PROJECT_NAME,
+
+            "model": MODEL_NAME,
+
+            "filename": file.filename,
+
+            "class_name": predicted_class,
+
+            "confidence": float(confidence_value),
+
+            "confidence_percentage": round(
+                confidence_value * 100,
+                2
+            ),
+
+            "probabilities": class_probabilities
+        }
+
+    except HTTPException:
+
+        raise
+
+    except UnidentifiedImageError:
+
+        raise HTTPException(
+            status_code=400,
+            detail="The uploaded file is not a valid image."
+        )
+
+    except Exception as error:
+
+        print("PREDICTION ERROR:", str(error))
+
         raise HTTPException(
             status_code=500,
-            detail="Prediction failed.",
+            detail="An error occurred while processing the MRI image."
         )
 
-    # Get predicted class
-    predicted_class = CLASSES[predicted_index]
+    finally:
 
-    confidence = float(
-        probabilities[predicted_index].item()
+        await file.close()
+
+
+# ============================================================
+# 12. APPLICATION STARTUP MESSAGE
+# ============================================================
+
+@app.on_event("startup")
+async def startup_event():
+
+    print("====================================")
+    print("NEURO SCAN API STARTED")
+    print("====================================")
+    print("Model:", MODEL_NAME)
+    print("Classes:", CLASS_NAMES)
+    print("Device:", DEVICE)
+    print("====================================")
+
+
+# ============================================================
+# 13. RUN LOCALLY
+# ============================================================
+
+if __name__ == "__main__":
+
+    import uvicorn
+
+    uvicorn.run(
+        app,
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 8000))
     )
-
-    # Prepare class probabilities
-    class_probabilities = {
-        LABELS[class_name]: float(
-            probabilities[index].item()
-        )
-        for index, class_name in enumerate(CLASSES)
-    }
-
-    # Return prediction
-    return {
-        "success": True,
-        "project": "Neuro Scan",
-        "model": "ResNet18",
-        "class_name": LABELS[predicted_class],
-        "confidence": confidence,
-        "confidence_percentage": round(
-            confidence * 100, 2
-        ),
-        "probabilities": class_probabilities,
-    }
-
-
-# --------------------------------------------------
-# 9. AVAILABLE CLASSES ENDPOINT
-# --------------------------------------------------
-
-@app.get("/classes")
-def get_classes():
-    return {
-        "classes": [
-            LABELS[class_name]
-            for class_name in CLASSES
-        ]
-    }
