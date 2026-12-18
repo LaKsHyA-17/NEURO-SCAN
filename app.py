@@ -1,31 +1,28 @@
-
-import io
 import os
 from pathlib import Path
+from io import BytesIO
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 from PIL import Image, UnidentifiedImageError
-from torchvision import models, transforms
-
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from torchvision import models, transforms
 
 
 # ============================================================
 # 1. PROJECT CONFIGURATION
 # ============================================================
 
+PROJECT_NAME = "Neuro Scan"
+
 BASE_DIR = Path(__file__).resolve().parent
 
 MODEL_PATH = BASE_DIR / "models" / "resnet18_clean.pth"
 
 DEVICE = torch.device("cpu")
-
-PROJECT_NAME = "Neuro Scan"
-
-MODEL_NAME = "ResNet18"
 
 CLASS_NAMES = [
     "Glioma",
@@ -52,23 +49,33 @@ app = FastAPI(
 # 3. CORS CONFIGURATION
 # ============================================================
 
+# Add your production Vercel domain.
+allowed_origins = [
+    "https://neuro-scan-b0nkk69e1-lex-i1.vercel.app",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
+
+# Optional: additional frontend origins from Render environment.
+frontend_origin = os.getenv("FRONTEND_ORIGIN", "")
+
+if frontend_origin:
+    extra_origins = [
+        origin.strip().rstrip("/")
+        for origin in frontend_origin.split(",")
+        if origin.strip()
+    ]
+
+    allowed_origins.extend(extra_origins)
+
+# Remove duplicate origins.
+allowed_origins = list(set(allowed_origins))
+
 app.add_middleware(
     CORSMiddleware,
-
-    allow_origins=[
-        "https://neuro-scan-one.vercel.app",
-        "https://neuro-scan-n2tovcmrz-lex-i1.vercel.app",
-        "http://localhost:3000",
-        "http://127.0.0.1:3000"
-    ],
-
-    # Allows other Vercel preview and deployment domains.
-    allow_origin_regex=r"https://.*\.vercel\.app",
-
-    allow_credentials=True,
-
+    allow_origins=allowed_origins,
+    allow_credentials=False,
     allow_methods=["*"],
-
     allow_headers=["*"],
 )
 
@@ -79,7 +86,6 @@ app.add_middleware(
 
 transform = transforms.Compose([
     transforms.Resize((224, 224)),
-
     transforms.ToTensor(),
 
     transforms.Normalize(
@@ -90,41 +96,27 @@ transform = transforms.Compose([
 
 
 # ============================================================
-# 5. RESNET18 MODEL ARCHITECTURE
+# 5. LOAD RESNET18 MODEL
 # ============================================================
-
-def create_model():
-
-    model = models.resnet18(weights=None)
-
-    input_features = model.fc.in_features
-
-    model.fc = nn.Sequential(
-        nn.Dropout(0.3),
-        nn.Linear(input_features, 4)
-    )
-
-    return model
-
-
-# ============================================================
-# 6. LOAD TRAINED MODEL
-# ============================================================
-
-model = None
-
 
 def load_model():
 
-    global model
-
     if not MODEL_PATH.exists():
-
         raise FileNotFoundError(
             f"Model weights not found: {MODEL_PATH}"
         )
 
-    loaded_model = create_model()
+    print("Loading Neuro Scan ResNet18 model...")
+
+    model = models.resnet18(weights=None)
+
+    # Recreate the classifier used during training.
+    in_features = model.fc.in_features
+
+    model.fc = nn.Sequential(
+        nn.Dropout(0.3),
+        nn.Linear(in_features, len(CLASS_NAMES))
+    )
 
     checkpoint = torch.load(
         MODEL_PATH,
@@ -132,8 +124,7 @@ def load_model():
         weights_only=True
     )
 
-    # Support either a direct state dictionary or a
-    # checkpoint containing the state dictionary.
+    # Support common checkpoint formats.
     if isinstance(checkpoint, dict):
 
         if "state_dict" in checkpoint:
@@ -148,77 +139,73 @@ def load_model():
     else:
         state_dict = checkpoint
 
-    # Handle weights saved using DataParallel.
+    # Remove DataParallel prefixes if present.
     cleaned_state_dict = {}
 
     for key, value in state_dict.items():
 
-        if key.startswith("module."):
-            key = key.replace("module.", "", 1)
+        new_key = key
 
-        cleaned_state_dict[key] = value
+        if new_key.startswith("module."):
+            new_key = new_key.replace("module.", "", 1)
 
-    loaded_model.load_state_dict(
-        cleaned_state_dict,
-        strict=True
-    )
+        cleaned_state_dict[new_key] = value
 
-    loaded_model.to(DEVICE)
+    model.load_state_dict(cleaned_state_dict)
 
-    loaded_model.eval()
+    model.to(DEVICE)
 
-    model = loaded_model
+    model.eval()
 
-    print("====================================")
-    print("NEURO SCAN MODEL LOADED SUCCESSFULLY")
-    print("Architecture: ResNet18")
-    print("Device:", DEVICE)
-    print("Classes:", CLASS_NAMES)
-    print("====================================")
+    print("Neuro Scan model loaded successfully!")
 
-
-# Load model when the application starts.
-try:
-
-    load_model()
-
-except Exception as error:
-
-    print("MODEL LOADING ERROR:", str(error))
-
-    raise RuntimeError(
-        "Unable to load Neuro Scan model. "
-        "Check models/resnet18_clean.pth."
-    ) from error
+    return model
 
 
 # ============================================================
-# 7. HOME ROUTE
+# 6. INITIALIZE MODEL
+# ============================================================
+
+model = None
+model_loading_error = None
+
+try:
+
+    model = load_model()
+
+except Exception as error:
+
+    model_loading_error = str(error)
+
+    print("MODEL LOADING ERROR:", model_loading_error)
+
+
+# ============================================================
+# 7. ROOT ENDPOINT
 # ============================================================
 
 @app.get("/")
 async def home():
 
     return {
-        "success": True,
         "project": PROJECT_NAME,
-        "message": "Neuro Scan API is running.",
-        "model": MODEL_NAME,
-        "documentation": "/docs",
-        "health": "/health"
+        "status": "API is running",
+        "model": "ResNet18",
+        "classes": CLASS_NAMES,
+        "prediction_endpoint": "/predict",
+        "documentation": "/docs"
     }
 
 
 # ============================================================
-# 8. HEALTH CHECK
+# 8. HEALTH CHECK ENDPOINT
 # ============================================================
 
 @app.get("/health")
-async def health_check():
+async def health():
 
     return {
-        "success": True,
-        "status": "healthy",
+        "status": "healthy" if model is not None else "unhealthy",
         "project": PROJECT_NAME,
         "model_loaded": model is not None,
         "device": str(DEVICE)
@@ -226,32 +213,31 @@ async def health_check():
 
 
 # ============================================================
-# 9. MODEL INFORMATION
+# 9. MODEL INFORMATION ENDPOINT
 # ============================================================
 
 @app.get("/model-info")
 async def model_info():
 
     return {
-        "project": PROJECT_NAME,
-        "model": MODEL_NAME,
-        "architecture": "ResNet18",
+        "model": "ResNet18",
+        "framework": "PyTorch",
         "input_size": "224x224",
         "number_of_classes": len(CLASS_NAMES),
         "classes": CLASS_NAMES,
-        "device": str(DEVICE)
+        "device": str(DEVICE),
+        "model_loaded": model is not None
     }
 
 
 # ============================================================
-# 10. GET CLASS NAMES
+# 10. CLASS INFORMATION ENDPOINT
 # ============================================================
 
 @app.get("/classes")
 async def get_classes():
 
     return {
-        "success": True,
         "classes": CLASS_NAMES,
         "total_classes": len(CLASS_NAMES)
     }
@@ -264,12 +250,12 @@ async def get_classes():
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
 
-    # Check whether model is available.
+    # Check whether model loaded successfully.
     if model is None:
 
         raise HTTPException(
             status_code=503,
-            detail="Prediction model is not available."
+            detail=f"Model unavailable: {model_loading_error}"
         )
 
     # Validate filename.
@@ -280,14 +266,16 @@ async def predict(file: UploadFile = File(...)):
             detail="No filename provided."
         )
 
-    # Validate image extension.
+    # Validate file extension.
+    allowed_extensions = [".jpg", ".jpeg", ".png"]
+
     extension = Path(file.filename).suffix.lower()
 
-    if extension not in [".jpg", ".jpeg", ".png"]:
+    if extension not in allowed_extensions:
 
         raise HTTPException(
             status_code=400,
-            detail="Only JPG and PNG images are supported."
+            detail="Only JPG, JPEG and PNG images are supported."
         )
 
     try:
@@ -296,6 +284,13 @@ async def predict(file: UploadFile = File(...)):
         image_bytes = await file.read()
 
         # Validate file size.
+        if len(image_bytes) > MAX_FILE_SIZE:
+
+            raise HTTPException(
+                status_code=413,
+                detail="File size exceeds the 10 MB limit."
+            )
+
         if len(image_bytes) == 0:
 
             raise HTTPException(
@@ -303,19 +298,9 @@ async def predict(file: UploadFile = File(...)):
                 detail="Uploaded file is empty."
             )
 
-        if len(image_bytes) > MAX_FILE_SIZE:
-
-            raise HTTPException(
-                status_code=413,
-                detail="Image size must be less than 10 MB."
-            )
-
         # Open image safely.
-        image = Image.open(
-            io.BytesIO(image_bytes)
-        )
+        image = Image.open(BytesIO(image_bytes))
 
-        # Convert image to RGB.
         image = image.convert("RGB")
 
         # Apply preprocessing.
@@ -331,51 +316,38 @@ async def predict(file: UploadFile = File(...)):
 
             outputs = model(image_tensor)
 
-            probabilities = torch.softmax(
-                outputs,
-                dim=1
-            )
+            probabilities = F.softmax(outputs, dim=1)
 
-            confidence, predicted_index = torch.max(
+            confidence, predicted_class = torch.max(
                 probabilities,
                 dim=1
             )
 
         # Extract prediction.
-        predicted_index = predicted_index.item()
+        predicted_index = predicted_class.item()
 
-        confidence_value = confidence.item()
+        predicted_name = CLASS_NAMES[predicted_index]
 
-        predicted_class = CLASS_NAMES[predicted_index]
+        confidence_value = confidence.item() * 100
 
-        # Convert probabilities into JSON-compatible values.
+        # Extract all class probabilities.
         probability_values = probabilities[0].tolist()
 
         class_probabilities = {
-            CLASS_NAMES[index]: float(probability_values[index])
+            CLASS_NAMES[index]: round(
+                probability_values[index] * 100,
+                2
+            )
             for index in range(len(CLASS_NAMES))
         }
 
-        # Return result.
         return {
             "success": True,
-
-            "project": PROJECT_NAME,
-
-            "model": MODEL_NAME,
-
             "filename": file.filename,
-
-            "class_name": predicted_class,
-
-            "confidence": float(confidence_value),
-
-            "confidence_percentage": round(
-                confidence_value * 100,
-                2
-            ),
-
-            "probabilities": class_probabilities
+            "class_name": predicted_name,
+            "confidence": round(confidence_value, 2),
+            "probabilities": class_probabilities,
+            "model": "ResNet18"
         }
 
     except HTTPException:
@@ -395,7 +367,7 @@ async def predict(file: UploadFile = File(...)):
 
         raise HTTPException(
             status_code=500,
-            detail="An error occurred while processing the MRI image."
+            detail="An error occurred during MRI image prediction."
         )
 
     finally:
@@ -404,31 +376,20 @@ async def predict(file: UploadFile = File(...)):
 
 
 # ============================================================
-# 12. APPLICATION STARTUP MESSAGE
+# 12. APPLICATION STARTUP
 # ============================================================
 
 @app.on_event("startup")
 async def startup_event():
 
-    print("====================================")
-    print("NEURO SCAN API STARTED")
-    print("====================================")
-    print("Model:", MODEL_NAME)
-    print("Classes:", CLASS_NAMES)
+    print("----------------------------------------")
+    print("       NEURO SCAN API STARTED")
+    print("----------------------------------------")
+
+    print("Model:", "Loaded" if model is not None else "Not Loaded")
+
     print("Device:", DEVICE)
-    print("====================================")
 
+    print("Allowed origins:", allowed_origins)
 
-# ============================================================
-# 13. RUN LOCALLY
-# ============================================================
-
-if __name__ == "__main__":
-
-    import uvicorn
-
-    uvicorn.run(
-        app,
-        host="0.0.0.0",
-        port=int(os.environ.get("PORT", 8000))
-    )
+    print("----------------------------------------")
