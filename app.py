@@ -1,3 +1,4 @@
+
 import os
 from pathlib import Path
 from io import BytesIO
@@ -7,8 +8,10 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from PIL import Image, UnidentifiedImageError
+
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+
 from torchvision import models, transforms
 
 
@@ -46,22 +49,15 @@ app = FastAPI(
 
 
 # ============================================================
-# 3. CORS CONFIGURATION - FIXED
+# 3. CORS CONFIGURATION
 # ============================================================
 
 allowed_origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-
-    # Known Vercel production domains
-    "https://neuro-scan.vercel.app",
-    "https://neuro-scan-b0nkk69e1-lex-i1.vercel.app",
 ]
 
-# Accept Vercel preview and deployment domains.
-allowed_origin_regex = r"https://[a-zA-Z0-9-]+\.vercel\.app"
-
-# Optional additional frontend origins from environment.
+# Add your production frontend URL through Render environment variables.
 frontend_origin = os.getenv("FRONTEND_ORIGIN", "")
 
 if frontend_origin:
@@ -73,8 +69,10 @@ if frontend_origin:
 
     allowed_origins.extend(extra_origins)
 
-# Remove duplicate origins.
 allowed_origins = list(set(allowed_origins))
+
+# Allows Vercel production and preview deployment domains.
+allowed_origin_regex = r"https://[a-zA-Z0-9-]+\.vercel\.app"
 
 app.add_middleware(
     CORSMiddleware,
@@ -91,7 +89,6 @@ app.add_middleware(
 # ============================================================
 
 transform = transforms.Compose([
-
     transforms.Resize((224, 224)),
 
     transforms.ToTensor(),
@@ -100,7 +97,6 @@ transform = transforms.Compose([
         mean=[0.485, 0.456, 0.406],
         std=[0.229, 0.224, 0.225]
     )
-
 ])
 
 
@@ -111,7 +107,6 @@ transform = transforms.Compose([
 def load_model():
 
     if not MODEL_PATH.exists():
-
         raise FileNotFoundError(
             f"Model weights not found: {MODEL_PATH}"
         )
@@ -120,7 +115,6 @@ def load_model():
 
     model = models.resnet18(weights=None)
 
-    # Recreate the classifier used during training.
     in_features = model.fc.in_features
 
     model.fc = nn.Sequential(
@@ -134,26 +128,20 @@ def load_model():
         weights_only=True
     )
 
-    # Support common checkpoint formats.
     if isinstance(checkpoint, dict):
 
         if "state_dict" in checkpoint:
-
             state_dict = checkpoint["state_dict"]
 
         elif "model_state_dict" in checkpoint:
-
             state_dict = checkpoint["model_state_dict"]
 
         else:
-
             state_dict = checkpoint
 
     else:
-
         state_dict = checkpoint
 
-    # Remove DataParallel prefixes if present.
     cleaned_state_dict = {}
 
     for key, value in state_dict.items():
@@ -161,7 +149,6 @@ def load_model():
         new_key = key
 
         if new_key.startswith("module."):
-
             new_key = new_key.replace("module.", "", 1)
 
         cleaned_state_dict[new_key] = value
@@ -229,7 +216,7 @@ async def health():
 
 
 # ============================================================
-# 9. MODEL INFORMATION ENDPOINT
+# 9. MODEL INFORMATION
 # ============================================================
 
 @app.get("/model-info")
@@ -247,7 +234,7 @@ async def model_info():
 
 
 # ============================================================
-# 10. CLASS INFORMATION ENDPOINT
+# 10. CLASS INFORMATION
 # ============================================================
 
 @app.get("/classes")
@@ -266,7 +253,6 @@ async def get_classes():
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
 
-    # Check whether model loaded successfully.
     if model is None:
 
         raise HTTPException(
@@ -274,7 +260,6 @@ async def predict(file: UploadFile = File(...)):
             detail=f"Model unavailable: {model_loading_error}"
         )
 
-    # Validate filename.
     if not file.filename:
 
         raise HTTPException(
@@ -282,7 +267,6 @@ async def predict(file: UploadFile = File(...)):
             detail="No filename provided."
         )
 
-    # Validate file extension.
     allowed_extensions = [".jpg", ".jpeg", ".png"]
 
     extension = Path(file.filename).suffix.lower()
@@ -296,10 +280,8 @@ async def predict(file: UploadFile = File(...)):
 
     try:
 
-        # Read uploaded image.
         image_bytes = await file.read()
 
-        # Validate file size.
         if len(image_bytes) > MAX_FILE_SIZE:
 
             raise HTTPException(
@@ -314,20 +296,16 @@ async def predict(file: UploadFile = File(...)):
                 detail="Uploaded file is empty."
             )
 
-        # Open image safely.
         image = Image.open(BytesIO(image_bytes))
 
         image = image.convert("RGB")
 
-        # Apply preprocessing.
         image_tensor = transform(image)
 
-        # Add batch dimension.
         image_tensor = image_tensor.unsqueeze(0)
 
         image_tensor = image_tensor.to(DEVICE)
 
-        # Perform prediction.
         with torch.inference_mode():
 
             outputs = model(image_tensor)
@@ -339,34 +317,37 @@ async def predict(file: UploadFile = File(...)):
                 dim=1
             )
 
-        # Extract prediction.
         predicted_index = predicted_class.item()
 
         predicted_name = CLASS_NAMES[predicted_index]
 
-        confidence_value = confidence.item() * 100
+        # Return percentages, not decimal fractions.
+        confidence_percentage = round(
+            confidence.item() * 100,
+            2
+        )
 
-        # Extract all class probabilities.
         probability_values = probabilities[0].tolist()
 
         class_probabilities = {
-
             CLASS_NAMES[index]: round(
                 probability_values[index] * 100,
                 2
             )
-
             for index in range(len(CLASS_NAMES))
-
         }
 
         return {
             "success": True,
             "filename": file.filename,
             "class_name": predicted_name,
-            "confidence": round(confidence_value, 2),
+            "confidence": confidence_percentage,
             "probabilities": class_probabilities,
-            "model": "ResNet18"
+            "model": "ResNet18",
+            "disclaimer": (
+                "Educational research demonstration only. "
+                "Not intended for medical diagnosis."
+            )
         }
 
     except HTTPException:
