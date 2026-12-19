@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 from io import BytesIO
@@ -34,7 +33,7 @@ CLASS_NAMES = [
     "Pituitary"
 ]
 
-MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
+MAX_FILE_SIZE = 10 * 1024 * 1024
 
 
 # ============================================================
@@ -43,8 +42,8 @@ MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
 
 app = FastAPI(
     title="Neuro Scan API",
-    description="Brain MRI Tumor Classification using ResNet18",
-    version="1.0.0"
+    description="Brain MRI Classification using ResNet18",
+    version="1.1.0"
 )
 
 
@@ -57,29 +56,26 @@ allowed_origins = [
     "http://127.0.0.1:3000",
 ]
 
-# Add your production frontend URL through Render environment variables.
 frontend_origin = os.getenv("FRONTEND_ORIGIN", "")
 
 if frontend_origin:
-    extra_origins = [
+    allowed_origins.extend([
         origin.strip().rstrip("/")
         for origin in frontend_origin.split(",")
         if origin.strip()
-    ]
-
-    allowed_origins.extend(extra_origins)
+    ])
 
 allowed_origins = list(set(allowed_origins))
 
-# Allows Vercel production and preview deployment domains.
-allowed_origin_regex = r"https://[a-zA-Z0-9-]+\.vercel\.app"
+# Allow Vercel production and preview deployments.
+allowed_origin_regex = r"^https://[a-zA-Z0-9-]+\.vercel\.app$"
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_origin_regex=allowed_origin_regex,
     allow_credentials=False,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -193,15 +189,18 @@ async def home():
     return {
         "project": PROJECT_NAME,
         "status": "API is running",
+        "version": "1.1.0",
         "model": "ResNet18",
+        "model_loaded": model is not None,
         "classes": CLASS_NAMES,
         "prediction_endpoint": "/predict",
+        "health_endpoint": "/health",
         "documentation": "/docs"
     }
 
 
 # ============================================================
-# 8. HEALTH CHECK ENDPOINT
+# 8. HEALTH CHECK
 # ============================================================
 
 @app.get("/health")
@@ -211,7 +210,9 @@ async def health():
         "status": "healthy" if model is not None else "unhealthy",
         "project": PROJECT_NAME,
         "model_loaded": model is not None,
-        "device": str(DEVICE)
+        "model": "ResNet18",
+        "device": str(DEVICE),
+        "error": model_loading_error
     }
 
 
@@ -247,7 +248,7 @@ async def get_classes():
 
 
 # ============================================================
-# 11. MRI PREDICTION ENDPOINT
+# 11. PREDICTION ENDPOINT
 # ============================================================
 
 @app.post("/predict")
@@ -282,18 +283,18 @@ async def predict(file: UploadFile = File(...)):
 
         image_bytes = await file.read()
 
-        if len(image_bytes) > MAX_FILE_SIZE:
-
-            raise HTTPException(
-                status_code=413,
-                detail="File size exceeds the 10 MB limit."
-            )
-
         if len(image_bytes) == 0:
 
             raise HTTPException(
                 status_code=400,
                 detail="Uploaded file is empty."
+            )
+
+        if len(image_bytes) > MAX_FILE_SIZE:
+
+            raise HTTPException(
+                status_code=413,
+                detail="File size exceeds the 10 MB limit."
             )
 
         image = Image.open(BytesIO(image_bytes))
@@ -321,9 +322,9 @@ async def predict(file: UploadFile = File(...)):
 
         predicted_name = CLASS_NAMES[predicted_index]
 
-        # Return percentages, not decimal fractions.
+        # Convert probabilities from 0–1 to 0–100.
         confidence_percentage = round(
-            confidence.item() * 100,
+            float(confidence.item()) * 100,
             2
         )
 
@@ -331,7 +332,7 @@ async def predict(file: UploadFile = File(...)):
 
         class_probabilities = {
             CLASS_NAMES[index]: round(
-                probability_values[index] * 100,
+                float(probability_values[index]) * 100,
                 2
             )
             for index in range(len(CLASS_NAMES))
@@ -351,7 +352,6 @@ async def predict(file: UploadFile = File(...)):
         }
 
     except HTTPException:
-
         raise
 
     except UnidentifiedImageError:
@@ -383,7 +383,7 @@ async def predict(file: UploadFile = File(...)):
 async def startup_event():
 
     print("----------------------------------------")
-    print("       NEURO SCAN API STARTED")
+    print("         NEURO SCAN API STARTED")
     print("----------------------------------------")
 
     print(
@@ -397,4 +397,4 @@ async def startup_event():
 
     print("Vercel origin regex:", allowed_origin_regex)
 
-    print("----------------------------------------")
+    print("----------------------------------------") 
